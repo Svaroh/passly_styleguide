@@ -1,4 +1,9 @@
-Passly Styleguide 6.1.6 resolves linting rules, regex patterns, and duplicate class members.
+Passly Styleguide 6.1.7 delegates WebAuthn to the extension login, recover and account recovery iframes so fingerprint (Touch ID) login can run inside them.
+
+## [6.1.7] - 2026-12-28
+
+### Fixed
+- Add an `allow="publickey-credentials-get <extension origin>; publickey-credentials-create <extension origin>"` Permissions Policy to `InsertLoginAuthenticationIframe`, `InsertRecoverAuthenticationIframe` and `InsertAccountRecoveryIframe` (new helper `getExtensionIframeAllowAttribute`). Chromium rejected every WebAuthn call from these cross-origin `chrome-extension://` iframes, so fingerprint login had to be relayed to the Passly page, which cannot use credentials bound to the extension origin and showed the "phone or tablet / USB security key" dialog instead of Touch ID. The delegation is limited to the browser extension origin.
 
 ## [6.1.6] - 2026-10-27
 

@@ -14,6 +14,7 @@
 
 import React, { Component } from "react";
 import PropTypes from "prop-types";
+import getExtensionIframeAllowAttribute from "../../../../shared/lib/Browser/getExtensionIframeAllowAttribute";
 
 class InsertAccountRecoveryIframe extends Component {
   constructor(props) {
@@ -51,7 +52,14 @@ class InsertAccountRecoveryIframe extends Component {
    * @return {JSX}
    */
   render() {
-    return <iframe id="passbolt-iframe-account-recovery" ref={this.iframeRef} className="full-screen" />;
+    return (
+      <iframe
+        id="passbolt-iframe-account-recovery"
+        ref={this.iframeRef}
+        className="full-screen"
+        allow={getExtensionIframeAllowAttribute(this.props.browserExtensionUrl)}
+      />
+    );
   }
 }
 
